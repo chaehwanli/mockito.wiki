@@ -198,3 +198,85 @@ Mockito 프로젝트에서 사용하는 Java 버전을 확인하는 방법은 �
 *   Mockito의 GitHub 저장소([https://github.com/mockito/mockito](https://github.com/mockito/mockito))에서 `gradle.properties` 파일을 확인하면 `kotlin.jvm.target.version`을 확인할 수 있으며 `build.gradle.kts` 파일을 확인하면 `sourceCompatibility`와 `targetCompatibility`를 확인할 수 있습니다.
 
 이러한 방법들을 통해 Mockito 프로젝트에서 사용하는 Java 버전을 정확하게 확인할 수 있습니다. 프로젝트 빌드 시 Java 버전 관련 오류가 발생하면, 이 정보를 참고하여 해결할 수 있습니다. 혹시 다른 궁금한 점이 있다면 언제든지 다시 질문해주세요.
+
+***
+# `mockito.test.java=auto` 설명
+
+`mockito.test.java=auto` 설정은 Mockito 프로젝트에서 테스트 코드를 자동으로 찾고 실행하는 기능을 활성화하는 데 사용되는 설정입니다. 이 설정은 주로 Gradle 빌드 시스템과 함께 사용되며, 테스트 코드의 발견 및 실행 방식을 제어합니다.
+
+**`mockito.test.java=auto` 설정의 의미**
+
+*   **`mockito.test.java`**: 이 속성은 Mockito 프로젝트 내부에서 테스트 코드를 처리하는 방식을 제어하는 사용자 정의 속성입니다.
+*   **`auto`**: 이 값은 테스트 코드를 자동으로 검색하고 실행하는 기능을 활성화한다는 의미입니다.
+
+**동작 방식**
+
+`mockito.test.java=auto` 설정이 활성화되면 Mockito 프로젝트의 Gradle 빌드 스크립트는 다음과 같은 동작을 수행합니다.
+
+1.  **테스트 코드 자동 검색:**
+    *   Gradle은 프로젝트의 소스 코드 디렉토리를 자동으로 검색하여 테스트 코드를 찾습니다.
+    *   일반적으로 `src/test/java` 또는 `src/test/kotlin` 디렉토리에 위치한 테스트 코드를 찾습니다.
+    *   테스트 코드는 `JUnit` 또는 `TestNG`와 같은 테스트 프레임워크를 사용하여 작성됩니다.
+
+2.  **테스트 코드 실행:**
+    *   Gradle의 `test` task가 실행되면, 자동으로 찾은 테스트 코드를 실행합니다.
+    *   테스트 결과는 빌드 로그에 출력되고, 테스트 통과 또는 실패 여부를 확인할 수 있습니다.
+
+3.  **테스트 실행 설정 자동화:**
+    *   `mockito.test.java=auto` 설정은 테스트 코드 발견 및 실행에 필요한 설정을 자동으로 구성하여 개발자가 별도로 설정을 변경할 필요를 줄여줍니다.
+
+**Mockito 프로젝트에서의 사용 예시**
+
+Mockito 프로젝트에서 `mockito.test.java=auto` 설정은 주로 `gradle.properties` 파일에 정의됩니다. 이 설정은 테스트 코드 자동 실행을 활성화하는 간단한 토글 역할을 합니다.
+
+```properties
+mockito.test.java=auto
+```
+
+**Gradle 빌드 스크립트에서의 활용**
+
+`mockito.test.java=auto` 설정은 주로 `build.gradle` 또는 `build.gradle.kts` 파일에서 다음과 같이 활용됩니다.
+
+*   **Groovy DSL (`build.gradle`)**
+
+    ```groovy
+    if (project.hasProperty('mockito.test.java') && project.mockito.test.java == 'auto') {
+        // 테스트 자동 실행 설정 활성화
+        test {
+            useJUnitPlatform() // JUnit 5 플랫폼 사용 (필요에 따라)
+            testLogging {
+              events 'passed', 'skipped', 'failed'
+           }
+        }
+    }
+    ```
+
+*   **Kotlin DSL (`build.gradle.kts`)**
+
+    ```kotlin
+    if (project.hasProperty("mockito.test.java") && project.property("mockito.test.java") == "auto") {
+        tasks.test {
+            useJUnitPlatform() // JUnit 5 플랫폼 사용 (필요에 따라)
+            testLogging {
+              events("passed", "skipped", "failed")
+           }
+       }
+    }
+    ```
+
+**`mockito.test.java=auto` 설정의 장점**
+
+*   **자동화:** 테스트 코드 검색 및 실행을 자동으로 처리하여 개발 편의성을 높입니다.
+*   **편의성:** 테스트 실행을 위해 별도의 설정을 변경하거나 구성할 필요가 없습니다.
+*   **유연성:** 필요에 따라 `mockito.test.java` 속성을 `auto` 또는 다른 값으로 변경하여 테스트 방식을 조절할 수 있습니다.
+
+**주의사항**
+
+*   `mockito.test.java=auto` 설정은 Mockito 프로젝트 내에서 사용되는 사용자 정의 속성이므로, 다른 프로젝트에서는 동일한 속성이 없을 수 있습니다.
+*   이 설정은 Gradle 빌드 스크립트에서 사용되어야 하며, 단순히 속성을 정의하는 것만으로는 동작하지 않습니다.
+
+**요약**
+
+`mockito.test.java=auto` 설정은 Mockito 프로젝트에서 테스트 코드를 자동으로 찾고 실행하는 기능을 활성화하는 데 사용되는 사용자 정의 속성입니다. 이 설정을 통해 테스트 코드 실행을 자동화하고, 개발 편의성을 높일 수 있습니다. 테스트 코드 관리에 유연성을 제공하며, 개발자가 테스트 실행 설정을 일일이 관리할 필요성을 줄여줍니다.
+
+궁금한 점이 있으면 언제든지 다시 질문해주세요.
