@@ -27,5 +27,109 @@ BUILD FAILED in 55s
 5 actionable tasks: 2 executed, 3 up-to-date
 ```
 
+네, `Execution failed for task ':buildSrc:generatePrecompiledScriptPluginAccessors'` 에러와 함께 `java.lang.UnsupportedClassVersionError: JVMCFRE003 잘못된 주 버전` 에러가 발생하는 것은 Java 버전 호환성 문제로 인한 일반적인 오류입니다. 특히 Gradle 플러그인이나 라이브러리가 사용하는 Java 버전과 프로젝트에서 사용하는 Java 버전이 다를 때 발생합니다.
+
+**에러 원인 분석:**
+
+*   `java.lang.UnsupportedClassVersionError: JVMCFRE003 잘못된 주 버전; 클래스=aQute/bnd/gradle/BndBuilderPlugin, 오프셋=6` 에러는 `aQute/bnd/gradle/BndBuilderPlugin` 클래스가 현재 프로젝트의 Java 버전보다 높은 버전으로 컴파일되었음을 의미합니다.
+*   `'src/main/kotlin/mockito.library-conventions.gradle.kts'` 파일과 관련된 빌드 오류는 이 플러그인이 사용 중인 Java 버전과 호환되지 않음을 의미합니다.
+*   Mockito 프로젝트의 `buildSrc`는 Gradle 플러그인 코드를 포함하며, 이 코드는 프로젝트 빌드에 사용됩니다.
+
+**해결 방법:**
+
+이 오류를 해결하려면 다음 단계를 시도해 볼 수 있습니다.
+
+1.  **프로젝트 Java 버전 확인:**
+    *   Mockito 프로젝트가 사용하는 Java 버전을 확인합니다. 일반적으로 `gradle.properties` 파일이나 `build.gradle` 파일에서 Java 버전을 명시합니다.
+    *   `gradle.properties` 파일에서 `org.gradle.jvmargs=-Xmx2g` 부분 아래에 다음 설정을 확인하거나 추가합니다.
+        ```properties
+        kotlin.jvm.target.version=1.8   # 또는 11, 17, (일반적으로 1.8 이상)
+        ```
+    *   `build.gradle` 파일에서 `java.sourceCompatibility`와 `java.targetCompatibility` 설정을 확인합니다.
+        ```gradle
+        java {
+            sourceCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+            targetCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+        }
+        ```
+    *   이 설정이 프로젝트에서 사용하려는 Java 버전과 일치하는지 확인합니다.
+
+2.  **JDK 버전 일치:**
+    *   프로젝트에서 사용하는 Java 버전과 시스템에 설치된 JDK 버전이 일치하는지 확인합니다.
+    *   터미널에서 `java -version` 명령어를 실행하여 현재 사용 중인 Java 버전을 확인합니다.
+    *   필요에 따라 프로젝트에서 사용하는 Java 버전과 일치하는 JDK 버전을 설치하고 환경 변수를 업데이트합니다.
+
+3.  **Gradle 설정 확인:**
+    *   `gradle.properties` 파일에서 Gradle JVM을 설정하는 부분을 확인합니다.
+    *   `org.gradle.jvmargs` 설정을 확인하여 JVM 메모리 설정을 수정합니다 (필요한 경우).
+    *   `org.gradle.java.home` 설정을 사용하여 사용할 JDK 경로를 명시적으로 지정합니다.
+
+4.  **Gradle 버전 확인:**
+    *   Mockito 프로젝트에서 사용하는 Gradle 버전과 시스템에 설치된 Gradle 버전이 호환되는지 확인합니다.
+    *   `gradlew -v` 명령어를 사용하여 현재 사용 중인 Gradle 버전을 확인합니다.
+    *   필요에 따라 Gradle 버전을 업데이트하거나, 프로젝트의 `gradle/wrapper/gradle-wrapper.properties` 파일에서 Gradle 버전을 수정합니다.
+        ```properties
+        distributionUrl=https\://services.gradle.org/distributions/gradle-8.5-bin.zip  # 최신 버전 또는 호환되는 버전
+        ```
+
+5.  **Bnd 플러그인 버전 확인 (필요시):**
+    *   에러 메시지에 `aQute/bnd/gradle/BndBuilderPlugin`과 관련된 문제가 있으므로 이 플러그인 버전을 확인합니다.
+    *   Mockito 프로젝트에서 사용하는 Bnd 플러그인 버전이 최신 버전인지 확인합니다.
+    *   `build.gradle` 파일에서 `bnd` 플러그인 의존성을 확인하고 필요에 따라 업데이트합니다.
+        ```gradle
+        plugins {
+            id("biz.aQute.bnd.builder") version "5.1.0" // 또는 최신 버전
+        }
+        ```
+
+6.  **Gradle 캐시 정리:**
+    *   Gradle 캐시가 손상되었을 경우에도 빌드 오류가 발생할 수 있습니다.
+    *   터미널에서 다음 명령어를 실행하여 Gradle 캐시를 정리합니다.
+        ```bash
+        ./gradlew clean --stop
+        ```
+        (Windows에서는 `gradlew.bat clean --stop`)
+
+7.  **재빌드:**
+    *   위 단계를 모두 완료한 후 다시 빌드 명령어를 실행합니다.
+        ```bash
+        ./gradlew build
+        ```
+        (Windows에서는 `gradlew.bat build`)
+
+**세부 해결 단계:**
+
+1.  **`gradle.properties` 파일 확인 및 수정:**
+    *   Mockito 프로젝트 루트 디렉토리에서 `gradle.properties` 파일을 열고 다음 설정을 확인하거나 추가합니다.
+        ```properties
+        kotlin.jvm.target.version=1.8
+        org.gradle.jvmargs=-Xmx2g
+        org.gradle.java.home=/path/to/your/jdk   # JDK 경로 명시적으로 설정 (예: C:/Program Files/Java/jdk-1.8.0_361)
+        ```
+2.  **`build.gradle` 파일 수정:**
+    *   Mockito 프로젝트 루트 디렉토리의 `build.gradle` 파일에서 다음 설정을 확인하거나 수정합니다.
+       ```gradle
+        java {
+            sourceCompatibility = JavaVersion.VERSION_1_8
+            targetCompatibility = JavaVersion.VERSION_1_8
+        }
+
+        plugins {
+            id("biz.aQute.bnd.builder") version "5.1.0" // Bnd 플러그인 버전 확인
+        }
+       ```
+3.  **JDK 버전 일치 확인 및 변경:**
+    *   터미널에서 `java -version`을 실행하여 현재 JDK 버전을 확인하고, 필요에 따라 JDK를 재설치하거나 환경 변수를 업데이트합니다.
+    *   VS Code 재시작
+
+4.  **Gradle Wrapper 확인 및 업데이트:**
+    *   `gradle/wrapper/gradle-wrapper.properties` 파일을 열고 `distributionUrl`을 확인하여 Gradle 버전을 확인하고 최신 버전으로 업데이트합니다.
+    *   Gradle 캐시를 정리하고 다시 빌드합니다.
+
+**주의 사항:**
+*   JDK 버전과 Gradle 버전은 서로 호환되는 버전을 사용해야 합니다. JDK 1.8의 경우, Gradle 7.x 또는 8.x 버전을 사용하는 것이 일반적입니다.
+*   위의 설정 변경 후에는 VS Code를 재시작하거나, 터미널을 닫았다가 다시 열어 변경 사항을 적용합니다.
+
+위 단계를 차례대로 실행해 보면 `Execution failed for task ':buildSrc:generatePrecompiledScriptPluginAccessors'` 에러를 해결하고 Mockito 프로젝트를 성공적으로 빌드할 수 있을 것입니다. 만약 위의 단계를 모두 시도해도 문제가 해결되지 않으면, 추가적인 오류 메시지나 프로젝트 설정을 알려주시면 더 자세한 도움을 드릴 수 있습니다.
 
 ***
