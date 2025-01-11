@@ -133,3 +133,68 @@ BUILD FAILED in 55s
 위 단계를 차례대로 실행해 보면 `Execution failed for task ':buildSrc:generatePrecompiledScriptPluginAccessors'` 에러를 해결하고 Mockito 프로젝트를 성공적으로 빌드할 수 있을 것입니다. 만약 위의 단계를 모두 시도해도 문제가 해결되지 않으면, 추가적인 오류 메시지나 프로젝트 설정을 알려주시면 더 자세한 도움을 드릴 수 있습니다.
 
 ***
+
+# Mockito 프로젝트에서 사용하는 java version 확인 방법
+Mockito 프로젝트에서 사용하는 Java 버전을 확인하는 방법은 여러 가지가 있습니다. 가장 확실하고 정확한 방법들을 중심으로 설명해 드리겠습니다.
+
+**1. `gradle.properties` 파일 확인:**
+
+*   Mockito 프로젝트의 루트 디렉토리에는 `gradle.properties` 파일이 있습니다. 이 파일은 Gradle 빌드에 사용되는 설정들을 포함하고 있습니다.
+*   이 파일에서 `kotlin.jvm.target.version` 속성을 찾습니다. 이 속성은 Kotlin 코드가 컴파일될 때 사용되는 JVM 버전을 지정합니다.
+    ```properties
+    kotlin.jvm.target.version=1.8  # 또는 11, 17 등
+    ```
+*   만약 이 속성이 없다면, `org.gradle.jvmargs` 설정에서 `-source` 또는 `-target` 옵션을 찾아봅니다 (드물게 사용됨).
+
+**2. `build.gradle` 또는 `build.gradle.kts` 파일 확인:**
+
+*   Mockito 프로젝트 루트 디렉토리에는 `build.gradle` (Groovy) 또는 `build.gradle.kts` (Kotlin) 파일이 있습니다. 이 파일은 프로젝트의 빌드 설정과 의존성을 정의합니다.
+*   **Groovy DSL (`build.gradle`)** 파일에서 `java` 블록을 찾아 `sourceCompatibility`와 `targetCompatibility` 속성을 확인합니다.
+    ```groovy
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+        targetCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+    }
+    ```
+*   **Kotlin DSL (`build.gradle.kts`)** 파일에서 `java` 블록을 찾고 `sourceCompatibility`와 `targetCompatibility` 속성을 확인합니다.
+    ```kotlin
+    java {
+        sourceCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+        targetCompatibility = JavaVersion.VERSION_1_8  // 또는 VERSION_11, VERSION_17
+    }
+    ```
+*   `sourceCompatibility`는 소스 코드를 컴파일할 때 사용할 Java 버전을 지정하고, `targetCompatibility`는 컴파일된 코드가 실행될 수 있는 최소 Java 버전을 지정합니다. 일반적으로 이 두 속성은 동일한 값으로 설정됩니다.
+
+**3. Gradle Task를 사용한 정보 확인:**
+
+*   Gradle은 프로젝트의 다양한 정보를 확인하는 데 사용할 수 있는 Task를 제공합니다.
+*   VS Code 터미널 또는 명령줄에서 다음 명령어를 실행하여 Java 버전을 포함한 프로젝트 정보를 확인할 수 있습니다.
+    ```bash
+    ./gradlew properties  # macOS/Linux
+    gradlew.bat properties # Windows
+    ```
+*   출력 결과에서 `java.sourceCompatibility`와 `java.targetCompatibility` 속성을 찾아보면 됩니다.
+*   또한 출력에서 `kotlin.jvm.target.version` 정보도 함께 확인할 수 있습니다.
+
+**4. IDE (VS Code 또는 IntelliJ IDEA) 활용:**
+
+*   **VS Code:** VS Code에서 프로젝트를 열고 `build.gradle` 또는 `build.gradle.kts` 파일을 열면, Java 확장 기능이 이 파일에서 사용되는 Java 버전을 자동으로 인식하여 보여줍니다.
+*   **IntelliJ IDEA:** IntelliJ IDEA에서 프로젝트를 열면, Gradle 설정에서 Java 버전을 확인하거나, `File` > `Project Structure` 메뉴를 통해 프로젝트의 설정된 Java 버전을 확인할 수 있습니다.
+
+**5. Java 버전 추론:**
+
+*   위의 방법으로 명시적으로 Java 버전이 설정되지 않은 경우, 일반적으로 다음 규칙을 따릅니다.
+    *   `sourceCompatibility`와 `targetCompatibility`가 명시되지 않은 경우, Gradle은 기본적으로 프로젝트가 실행되는 환경의 Java 버전을 사용합니다. (하지만 프로젝트 빌드를 위해 의도적으로 명시하는 것이 좋습니다.)
+    *   Kotlin 프로젝트는 `kotlin.jvm.target.version` 설정을 따르며, 이 설정이 없으면 Gradle 설정에 따른 기본 JVM 버전이 사용됩니다.
+
+**주의 사항:**
+
+*   Mockito 프로젝트는 일반적으로 Java 8, Java 11, 또는 Java 17과 같은 LTS (Long-Term Support) 버전을 사용합니다.
+*   프로젝트의 Java 버전은 빌드 환경 (JDK)과 일치해야 하며, 그렇지 않으면 컴파일 오류 또는 런타임 오류가 발생할 수 있습니다.
+*   만약 Java 버전이 명시적으로 설정되어 있지 않다면, 명시적으로 설정하여 빌드 및 실행 환경의 호환성을 높이는 것이 좋습니다.
+
+**Mockito GitHub 저장소 예시:**
+
+*   Mockito의 GitHub 저장소([https://github.com/mockito/mockito](https://github.com/mockito/mockito))에서 `gradle.properties` 파일을 확인하면 `kotlin.jvm.target.version`을 확인할 수 있으며 `build.gradle.kts` 파일을 확인하면 `sourceCompatibility`와 `targetCompatibility`를 확인할 수 있습니다.
+
+이러한 방법들을 통해 Mockito 프로젝트에서 사용하는 Java 버전을 정확하게 확인할 수 있습니다. 프로젝트 빌드 시 Java 버전 관련 오류가 발생하면, 이 정보를 참고하여 해결할 수 있습니다. 혹시 다른 궁금한 점이 있다면 언제든지 다시 질문해주세요.
