@@ -1,3 +1,25 @@
+# 해결됨
+
+# 해결 방법
+- 기존 사용하던 [AdoptOpenJDK](https://adoptium.net/temurin/releases/) 가 21년에 설치된 것
+``` bash
+AdoptOpenJDK\jdk-11.0.11.9-openj9\bin>java.exe -version
+openjdk version "11.0.11" 2021-04-20
+OpenJDK Runtime Environment AdoptOpenJDK-11.0.11+9 (build 11.0.11+9)
+Eclipse OpenJ9 VM AdoptOpenJDK-11.0.11+9 (build openj9-0.26.0, JRE 11 Windows 10 amd64-64-Bit Compressed References 20210421_976 (JIT enabled, AOT enabled)
+OpenJ9   - b4cc246d9
+OMR      - 162e6f729
+JCL      - 7796c80419 based on jdk-11.0.11+9)
+```
+- 최신 [AdoptOpenJDK](https://adoptium.net/temurin/releases/) 으로 새로 설치함
+``` bash
+> java -version
+openjdk version "21.0.5" 2024-10-15 LTS
+OpenJDK Runtime Environment Temurin-21.0.5+11 (build 21.0.5+11-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.5+11 (build 21.0.5+11-LTS, mixed mode, sharing)
+```
+***
+
 # Task :buildSrc:generatePrecompiledScriptPluginAccessors FAILED
 
 ```bash
@@ -131,6 +153,7 @@ BUILD FAILED in 55s
 *   위의 설정 변경 후에는 VS Code를 재시작하거나, 터미널을 닫았다가 다시 열어 변경 사항을 적용합니다.
 
 위 단계를 차례대로 실행해 보면 `Execution failed for task ':buildSrc:generatePrecompiledScriptPluginAccessors'` 에러를 해결하고 Mockito 프로젝트를 성공적으로 빌드할 수 있을 것입니다. 만약 위의 단계를 모두 시도해도 문제가 해결되지 않으면, 추가적인 오류 메시지나 프로젝트 설정을 알려주시면 더 자세한 도움을 드릴 수 있습니다.
+
 
 ***
 
