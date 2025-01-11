@@ -1,6 +1,13 @@
 # 해결됨
 
 # 해결 방법
+- 최신 [AdoptOpenJDK](https://adoptium.net/temurin/releases/) 으로 새로 설치함
+``` bash
+> java -version
+openjdk version "21.0.5" 2024-10-15 LTS
+OpenJDK Runtime Environment Temurin-21.0.5+11 (build 21.0.5+11-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.5+11 (build 21.0.5+11-LTS, mixed mode, sharing)
+```
 - 기존 사용하던 [AdoptOpenJDK](https://adoptium.net/temurin/releases/) 가 21년에 설치된 것
 ``` bash
 AdoptOpenJDK\jdk-11.0.11.9-openj9\bin>java.exe -version
@@ -11,13 +18,7 @@ OpenJ9   - b4cc246d9
 OMR      - 162e6f729
 JCL      - 7796c80419 based on jdk-11.0.11+9)
 ```
-- 최신 [AdoptOpenJDK](https://adoptium.net/temurin/releases/) 으로 새로 설치함
-``` bash
-> java -version
-openjdk version "21.0.5" 2024-10-15 LTS
-OpenJDK Runtime Environment Temurin-21.0.5+11 (build 21.0.5+11-LTS)
-OpenJDK 64-Bit Server VM Temurin-21.0.5+11 (build 21.0.5+11-LTS, mixed mode, sharing)
-```
+
 ***
 
 # Task :buildSrc:generatePrecompiledScriptPluginAccessors FAILED
