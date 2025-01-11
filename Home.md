@@ -5,3 +5,5 @@ Welcome to the mockito wiki!
 [VS Code에서 Mockito 빌드하는 방법](https://chaehwanli.wordpress.com/2025/01/11/visual-studio-code-vs-code%eb%a1%9c-mockito-%ed%94%84%eb%a1%9c%ec%a0%9d%ed%8a%b8%eb%a5%bc-%eb%b9%8c%eb%93%9c%ed%95%98%eb%8a%94-%eb%b0%a9%eb%b2%95/)
 
 [Windows에서 Gradle을 설치하는 방법](https://chaehwanli.wordpress.com/2025/01/11/windows%ec%97%90%ec%84%9c-gradle%ec%9d%84-%ec%84%a4%ec%b9%98%ed%95%98%eb%8a%94-%eb%b0%a9%eb%b2%95/)
+
+[20250111 Build Errors](20250111_build_errors)
