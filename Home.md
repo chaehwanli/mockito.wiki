@@ -7,3 +7,5 @@ Welcome to the mockito wiki!
 [Windows에서 Gradle을 설치하는 방법](https://chaehwanli.wordpress.com/2025/01/11/windows%ec%97%90%ec%84%9c-gradle%ec%9d%84-%ec%84%a4%ec%b9%98%ed%95%98%eb%8a%94-%eb%b0%a9%eb%b2%95/)
 
 [20250111 Build Errors](20250111_build_errors)
+
+[20250111 Build Success](20250111_build_success)
