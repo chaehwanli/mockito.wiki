@@ -14,3 +14,4 @@ Welcome to the mockito wiki!
 - [github - reproducible-central](20250118_github_reproducible-central)
 - [mokito.java-library-conventions.gradle.kts](20250118-mokito.java-library-conventions.gradle.kts)
 - [mokito.java-library-conventions.gradle.kts 실제 코드 설명](20250118-mokito.java-library-conventions.gradle.kts_실제코드설명)
+- [AbstractArchiveTask](20251018_AbstractArchiveTask)
