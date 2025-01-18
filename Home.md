@@ -16,3 +16,5 @@ Welcome to the mockito wiki!
 - [mokito.java-library-conventions.gradle.kts 실제 코드 설명](20250118-mokito.java-library-conventions.gradle.kts_실제코드설명)
 - [AbstractArchiveTask](20251018_AbstractArchiveTask)
 - [withType에 사용 가능한 Task](20250118_withType에_사용_가능한_Task)
+
+[Mokito Modules by Tag `v5.15.12` 2025-01-02](20250118_Mokito_Modules_by_Tag_v5.15.12)
