@@ -1,4 +1,4 @@
-# withType<AbstractArchiveTask> 에 대한 설명
+# `withType<AbstractArchiveTask>` 에 대한 설명
 Gradle 스크립트에서 `withType<AbstractArchiveTask>`가 어떤 의미를 가지는지 자세히 설명해 드리겠습니다. 이 코드는 Gradle의 **타입 기반 태스크 필터링** 기능과 **태스크 설정** 기능을 결합한 형태입니다.
 
 **`AbstractArchiveTask`란 무엇인가?**
