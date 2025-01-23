@@ -21,12 +21,9 @@ Welcome to the mockito wiki!
 - [junit에서 reproducible bulid를 위해 적용한 구조](20250118_junit에서_reproducible_bulid를_위해_적용한_구조)
 
 Module 분석
-
-[Mockito Modules by Tag `v5.15.2` 2025-01-02](20250118_Mokito_Modules_by_Tag_v5.15.12)
-
-[Mockito gradles by Tag `v5.15.2` 2025-01-02](20250118_Mokito_gradles_by_Tag_v5.15.2)
+- [Mockito Modules by Tag `v5.15.2` 2025-01-02](20250118_Mokito_Modules_by_Tag_v5.15.12)
+- [Mockito gradles by Tag `v5.15.2` 2025-01-02](20250118_Mokito_gradles_by_Tag_v5.15.2)
 
 Module View Generate Tool
-
-[Dependency Generate Graph](https://chaehwanli.wordpress.com/2025/01/23/depgraph-gradle-plugin/)
-[Mockito에 Dependency Generate Graph 적용][20250123_Mockito에_Dependency_Generate_Graph_적용]
+- [Dependency Generate Graph](https://chaehwanli.wordpress.com/2025/01/23/depgraph-gradle-plugin/)
+- [Mockito에 Dependency Generate Graph 적용](20250123_Mockito에_Dependency_Generate_Graph_적용)
