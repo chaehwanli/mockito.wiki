@@ -29,3 +29,4 @@ Module 분석
 Module View Generate Tool
 
 [Dependency Generate Graph](https://chaehwanli.wordpress.com/2025/01/23/depgraph-gradle-plugin/)
+[Mockito에 Dependency Generate Graph 적용][20250123_Mockito에_Dependency_Generate_Graph_적용]
