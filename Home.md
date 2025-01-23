@@ -23,6 +23,7 @@ Welcome to the mockito wiki!
 Module 분석
 - [Mockito Modules by Tag `v5.15.2` 2025-01-02](20250118_Mokito_Modules_by_Tag_v5.15.12)
 - [Mockito gradles by Tag `v5.15.2` 2025-01-02](20250118_Mokito_gradles_by_Tag_v5.15.2)
+- [Mockito Module View](20250123_Mockito_module_view)
 
 Module View Generate Tool
 - [Dependency Generate Graph](https://chaehwanli.wordpress.com/2025/01/23/depgraph-gradle-plugin/)
