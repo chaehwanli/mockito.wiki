@@ -8,10 +8,11 @@ plugins {
     id("com.github.ben-manes.versions") version "0.51.0"
     id("mockito.root.releasing-conventions")
 
-    *id("com.vanniktech.dependency.graph.generator").version("0.8.0")*
-
+    // **Added**
+    id("com.vanniktech.dependency.graph.generator").version("0.8.0")
+    // **~Added**
+    
     // Top-level android plugin declaration required for :mockito-integration-tests:android-tests to work
     alias(libs.plugins.android.application) apply false
 }
-
 ```
