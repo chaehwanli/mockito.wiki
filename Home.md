@@ -31,3 +31,4 @@ Module View Generate Tool
 
 Mockito Build 에서 사용된 Properties
 - [Mockito Build에서 사용된 System Properties](20250125_Mockito_Build에서_사용된_System_Properties)
+- [Mockito Build에서 사용된 Project Properties](20250125_Mockito_Build에서_사용된_Project_Properties)
