@@ -1,3 +1,5 @@
+## ${project.xxx}
+
 buildSrc\src\main\kotlin\mockito.java-library-conventions.gradle.kts:
 ``` kotlin
   10  if (!project.name.startsWith("mockito-")) {
