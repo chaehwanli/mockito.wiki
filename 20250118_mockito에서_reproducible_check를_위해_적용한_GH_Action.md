@@ -1,4 +1,4 @@
-# Github action
+## Github action
 [\mockito\.github\workflows\ci.yml](https://github.com/mockito/mockito/blob/main/.github/workflows/ci.yml)
 ``` yml
 name: CI
@@ -39,4 +39,30 @@ jobs:
       if: matrix.java == 11 && matrix.entry.mock-maker == 'mock-maker-default' # SINGLE-MATRIX-JOB
       run: ./check_reproducibility.sh
 ...
+```
+
+## check_reproducibility.sh
+[./check_reproducibility.sh](https://github.com/mockito/mockito/blob/main/check_reproducibility.sh)
+``` bash
+
+#!/bin/bash -e
+
+# This script is taken from https://github.com/junit-team/junit5/pull/2217
+
+rm -rf checksums/
+mkdir checksums/
+
+export SOURCE_DATE_EPOCH=$(date +%s)
+
+function calculate_checksums() {
+    OUTPUT=checksums/$1
+
+    ./gradlew --no-build-cache clean assemble
+
+    find ./build -name '*.jar' \
+        | grep '/build/libs/' \
+        | grep --invert-match 'javadoc' \
+        | sort \
+        | xargs sha256sum > ${OUTPUT}
+}
 ```
