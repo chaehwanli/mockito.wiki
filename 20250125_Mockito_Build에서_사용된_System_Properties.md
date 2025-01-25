@@ -75,3 +75,24 @@ mockito-integration-tests\osgi-tests\src\test\java\org\mockito\osgitest\OsgiTest
   41:             splitPaths(System.getProperty("testRuntimeBundles"));
   42      private static final String TEST_BUNDLE_SYMBOLIC_NAME = "testBundle";
 ```
+
+4 results - 1 file
+
+mockito-core\src\test\java\org\mockito\MockitoEnvTest.java:
+``` java
+  21      public void uses_default_mock_maker_from_env() {
+  22:         final String mockMaker = System.getenv("MOCK_MAKER");
+  23          Assume.assumeThat(mockMaker, not(nullValue()));
+
+  31      public void uses_mock_maker_from_env() {
+  32:         final String mockMaker = System.getenv("MOCK_MAKER");
+  33          Assume.assumeThat(mockMaker, not(nullValue()));
+
+  41      public void uses_default_member_accessor_from_env() {
+  42:         final String memberAccessor = System.getenv("MEMBER_ACCESSOR");
+  43          Assume.assumeThat(memberAccessor, not(nullValue()));
+
+  51      public void uses_member_accessor_from_env() {
+  52:         final String memberAccessor = System.getenv("MEMBER_ACCESSOR");
+  53          Assume.assumeThat(memberAccessor, not(nullValue()));
+```
