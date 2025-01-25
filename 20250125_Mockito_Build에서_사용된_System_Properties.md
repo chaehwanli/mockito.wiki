@@ -1,3 +1,4 @@
+System.getProperty()
 
 mockito-core\src\main\java\org\mockito\internal\creation\bytebuddy\InlineBytecodeGenerator.java:
 ``` java
@@ -76,7 +77,7 @@ mockito-integration-tests\osgi-tests\src\test\java\org\mockito\osgitest\OsgiTest
   42      private static final String TEST_BUNDLE_SYMBOLIC_NAME = "testBundle";
 ```
 
-4 results - 1 file
+System.getenv()
 
 mockito-core\src\test\java\org\mockito\MockitoEnvTest.java:
 ``` java
