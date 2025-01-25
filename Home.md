@@ -19,7 +19,7 @@ Welcome to the mockito wiki!
 - [reproducible build를 위해 해야할 일들](20250118_reproducible_build를_위해_해야할_일들)
 - [check list for reproducible build](20250118_check_list_reproducible_build)
 - [junit에서 reproducible bulid를 위해 적용한 구조](20250118_junit에서_reproducible_bulid를_위해_적용한_구조)
-- [mockito에서 reproducible check를 위해 적용한 GH Action](20250118_mockito에서_reproducible_check를_위해_적용한_GH_Action)
+- [mockito에서 reproducible check를 위해 적용한 GH Action](20250125_mockito에서_reproducible_check를_위해_적용한_GH_Action)
 
 Module 분석
 - [Mockito Modules by Tag `v5.15.2` 2025-01-02](20250118_Mokito_Modules_by_Tag_v5.15.12)
