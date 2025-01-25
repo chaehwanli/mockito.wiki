@@ -28,3 +28,6 @@ Module 분석
 Module View Generate Tool
 - [Dependency Generate Graph](https://chaehwanli.wordpress.com/2025/01/23/depgraph-gradle-plugin/)
 - [Mockito에 Dependency Generate Graph 적용](20250123_Mockito에_Dependency_Generate_Graph_적용)
+
+Mockito Build 에서 사용된 Properties
+- [Mockito Build에서 사용된 System Properties](20250125_Mockito_Build에서_사용된_System_Properties)
